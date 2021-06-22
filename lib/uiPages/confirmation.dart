@@ -200,18 +200,18 @@ class _ConfirmationPageState extends State<ConfirmationPage> {
                         },
                       ),
                     ),
-                    ListTile(
-                      title: Text('Bkash Payment'),
-                      leading: Radio(
-                        value: paymentMethods.elementAt(1),
-                        groupValue: selectedMethod,
-                        onChanged: (value) {
-                          setState(() {
-                            selectedMethod = value.toString();
-                          });
-                        },
-                      ),
-                    ),
+                    // ListTile(
+                    //   title: Text('Bkash Payment'),
+                    //   leading: Radio(
+                    //     value: paymentMethods.elementAt(1),
+                    //     groupValue: selectedMethod,
+                    //     onChanged: (value) {
+                    //       setState(() {
+                    //         selectedMethod = value.toString();
+                    //       });
+                    //     },
+                    //   ),
+                    // ),
                   ],
                 ),
 

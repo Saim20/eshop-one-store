@@ -54,17 +54,19 @@ class _AccountPageState extends State<AccountPage> {
   void initState() {
     authInstance.authStateChanges().listen((user) async {
       if (user == null) {
-        setState(() {
-          signedIn = false;
-        });
+        if (mounted)
+          setState(() {
+            signedIn = false;
+          });
       } else {
         await setUser(user);
-        setState(() {
-          if (incompleteGoogleSignin) {
-            signedIn = false;
-          } else
-            signedIn = true;
-        });
+        if (mounted)
+          setState(() {
+            if (incompleteGoogleSignin) {
+              signedIn = false;
+            } else
+              signedIn = true;
+          });
       }
     });
     super.initState();

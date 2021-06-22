@@ -29,7 +29,7 @@ class _MyFloationgSearchBarState extends State<MyFloationgSearchBar> {
   }
 
   void addSearchTerm(String term) {
-    if(term == ''){
+    if (term == '') {
       return;
     }
     if (searchHistory.contains(term)) {
@@ -59,14 +59,13 @@ class _MyFloationgSearchBarState extends State<MyFloationgSearchBar> {
   }
 
   void saveSearchHistory() async {
-
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setStringList('searchHistory', searchHistory);
   }
 
   void retrieveSearchHistory() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    searchHistory = prefs.getStringList('searchHistory')!;
+    searchHistory = prefs.getStringList('searchHistory') ?? [];
     setState(() {
       filteredSearchHistory = filterSearchTerms(filter: null);
     });
@@ -75,7 +74,7 @@ class _MyFloationgSearchBarState extends State<MyFloationgSearchBar> {
   @override
   void initState() {
     controller = FloatingSearchBarController();
-    if(searchHistory.isEmpty){
+    if (searchHistory.isEmpty) {
       setState(() {
         retrieveSearchHistory();
       });
@@ -129,8 +128,7 @@ class _MyFloationgSearchBarState extends State<MyFloationgSearchBar> {
             icon: const Icon(
               Icons.search,
             ),
-            onPressed: () {
-            },
+            onPressed: () {},
           ),
         ),
         FloatingSearchBarAction.searchToClear(
@@ -147,7 +145,7 @@ class _MyFloationgSearchBarState extends State<MyFloationgSearchBar> {
               mainAxisSize: MainAxisSize.min,
               children: filteredSearchHistory.map((term) {
                 return ListTile(
-                  onTap: (){
+                  onTap: () {
                     setState(() {
                       search(term);
                     });
@@ -171,11 +169,11 @@ class _MyFloationgSearchBarState extends State<MyFloationgSearchBar> {
     );
   }
 
-  void search(String value){
+  void search(String value) {
     addSearchTerm(value);
     controller!.clear();
-    Navigator.pushNamed(context, '/search',arguments: {
-      'term' : value,
+    Navigator.pushNamed(context, '/search', arguments: {
+      'term': value,
     });
   }
 }

@@ -27,11 +27,18 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   @override
   void initState() {
     FirebaseAuth.instance.authStateChanges().listen((user) {
-      setState(() {
-        this.user = user;
-      });
+      if (mounted)
+        setState(() {
+          this.user = user;
+        });
     });
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    FirebaseAuth.instance.authStateChanges().timeout(Duration(microseconds: 1));
+    super.dispose();
   }
 
   @override
@@ -76,21 +83,21 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   Navigator.of(context).pushNamed('/cart');
                 },
               ),
-              if(FirebaseAuth.instance.currentUser != null)
-              IconButton(
-                tooltip: 'Orders',
-                icon: Hero(
-                  tag: 'orderHero',
-                  child: Icon(
-                    orderIcon,
-                    color: orderColor,
-                    size: 30.0,
+              if (FirebaseAuth.instance.currentUser != null)
+                IconButton(
+                  tooltip: 'Orders',
+                  icon: Hero(
+                    tag: 'orderHero',
+                    child: Icon(
+                      orderIcon,
+                      color: orderColor,
+                      size: 30.0,
+                    ),
                   ),
+                  onPressed: () {
+                    Navigator.of(context).pushNamed('/orders');
+                  },
                 ),
-                onPressed: () {
-                  Navigator.of(context).pushNamed('/orders');
-                },
-              ),
               IconButton(
                 tooltip: 'Account',
                 icon: Hero(
